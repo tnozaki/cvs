@@ -12,7 +12,7 @@
 
 # Author: Paul Eggert <eggert@twinsun.com>
 
-# $Id: rcs2log.sh,v 1.2 1995/07/28 19:48:45 eggert Exp $
+# $Id: rcs2log.sh,v 1.3 1996/09/06 16:43:36 jimb Exp $
 
 # Copyright 1992, 1993, 1994, 1995 Free Software Foundation, Inc.
 
@@ -123,7 +123,7 @@ month_data='
 # log the revisions checked in since the first ChangeLog entry.
 case $rlog_options in
 '')
-	date=1970
+	date=1970-01-01
 	if test -s ChangeLog
 	then
 		# Add 1 to seconds to avoid duplicating most recent log.
