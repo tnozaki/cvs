@@ -26,17 +26,18 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  */
 
 # include <stddef.h>
 # include <stdio.h>
+# include <sys/types.h> /* Included for ssize_t. */
 
 /* glibc2 has these functions declared in <stdio.h>.  Avoid redeclarations.  */
 # if !HAVE_WORKING_GETLINE
 
-int getline (char **_lineptr, size_t *_n, FILE *_stream);
+ssize_t getline (char **_lineptr, size_t *_n, FILE *_stream);
 
 # endif /* ! have getline */
 
 # if !HAVE_GETDELIM
 
-int getdelim (char **_lineptr, size_t *_n, int _delimiter, FILE *_stream);
+ssize_t getdelim (char **_lineptr, size_t *_n, int _delimiter, FILE *_stream);
 
 # endif /* ! have getdelim */
 
