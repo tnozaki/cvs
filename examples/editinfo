@@ -1,5 +1,5 @@
 #
-# $Id: editinfo,v 1.1.1.2 1995/07/27 20:30:21 jimb Exp $
+# $Id: editinfo,v 1.1.1.3 1995/08/28 16:21:12 jimb Exp $
 #
 # The "editinfo" file is used to allow verification of logging
 # information.  It works best when a template (as specified in the
