@@ -15,7 +15,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/windows-NT/Attic/ndir.h,v 1.2 1995/08/30 20:44:01 jimb Exp $
+    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/windows-NT/Attic/ndir.h,v 1.3 1995/09/08 00:34:11 jimb Exp $
  */
 
 /* Everything non trivial in this code is taken from: @(#)msd_dir.c 1.4
@@ -53,7 +53,7 @@ typedef struct _dirdesc
 
 extern void seekdir (DIR *, long);
 extern long telldir (DIR *);
-extern DIR *opendir (char *);
+extern DIR *opendir (const char *);
 extern void closedir (DIR *);
 extern struct direct *readdir (DIR *);
 

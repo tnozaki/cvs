@@ -15,7 +15,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/windows-NT/Attic/ndir.c,v 1.2 1995/08/30 20:44:00 jimb Exp $
+    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/windows-NT/Attic/ndir.c,v 1.3 1995/09/08 00:34:09 jimb Exp $
  */
 
 /* Everything non trivial in this code is from: @(#)msd_dir.c 1.4
@@ -43,7 +43,7 @@ static void free_dircontents (struct _dircontents *);
 
 
 DIR *
-opendir (char *name)
+opendir (const char *name)
 {
   struct _finddata_t find_buf;
   DIR *dirp;
@@ -56,7 +56,7 @@ opendir (char *name)
     name = "";
   else if (*name)
     {
-      char *s;
+      const char *s;
       int l = strlen (name);
 
       s = name + l - 1;
