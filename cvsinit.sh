@@ -1,7 +1,7 @@
 #! /bin/sh
 :
 #
-#ident	"@(#)cvs:$Name:  $:$Id: cvsinit.sh,v 1.7 1995/11/14 23:44:18 woods Exp $"
+#ident	"@(#)cvs:$Name:  $:$Id: cvsinit.sh,v 1.8 1995/12/15 20:35:30 kingdon Exp $"
 # Copyright (c) 1992, Brian Berliner
 #
 # You may distribute under the terms of the GNU General Public License as
@@ -77,7 +77,7 @@ fi
 # Create the special control files and templates within $CVSROOT/CVSROOT
 
 EXAMPLES="checkoutlist commitinfo cvswrappers editinfo loginfo modules 
-rcsinfo rcstemplate taginfo wrap unwrap"
+rcsinfo rcstemplate taginfo wrap unwrap notify"
 
 NEWSAMPLE=false
 for info in $EXAMPLES; do
