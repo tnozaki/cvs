@@ -1,4 +1,4 @@
-.\" $Id: descend.man,v 1.1 1994/12/03 06:09:18 jimb Exp $
+.\" $Id: descend.man,v 1.1.1.2 1995/07/27 20:29:20 jimb Exp $
 .TH DESCEND 1 "31 March 1992"
 .SH NAME 
 descend \- walk directory tree and execute a command at each node
