@@ -1,11 +1,11 @@
 #
-# $Id: taginfo,v 1.1 1995/09/27 05:47:49 del Exp $
+# $Id: taginfo,v 1.2 1995/10/09 13:34:54 kingdon Exp $
 #
 # The "taginfo" file is used to control pre-tag checks.
 # The filter on the right is invoked with the following arguments:
 #
 # $1 -- tagname
-# $2 -- operation "add" for tag and "del" for tag -d
+# $2 -- operation "add" for tag, "mov" for tag -F, and "del" for tag -d
 # $3 -- repository
 # $4->  file revision [file revision ...]
 #
