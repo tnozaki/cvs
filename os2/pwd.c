@@ -1,7 +1,7 @@
 /*  pwd.c - Try to approximate UN*X's getuser...() functions under MS-DOS.
     Copyright (C) 1990 by Thorsten Ohl, td12@ddagsi3.bitnet
 
-	This program is free software; you can redistribute it and/or modify
+    This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation; either version 1, or (at your option)
     any later version.
@@ -15,7 +15,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/os2/pwd.c,v 1.4 1995/12/14 02:36:47 kfogel Exp $
+    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/os2/pwd.c,v 1.5 1995/12/14 02:48:27 kfogel Exp $
 */
 
 /* This 'implementation' is conjectured from the use of this functions in
