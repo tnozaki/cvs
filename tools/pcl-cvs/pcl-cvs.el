@@ -1,7 +1,7 @@
 ;;;
 ;;;#ident "@(#)OrigId: pcl-cvs.el,v 1.93 1993/05/31 22:44:00 ceder Exp "
 ;;;
-;;;#ident "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.5 1996/09/25 05:39:07 jimb Exp $"
+;;;#ident "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.5.2.1 1996/10/05 19:30:11 woods Exp $"
 ;;;
 ;;; pcl-cvs.el -- A Front-end to CVS 1.3 or later.
 ;;; Release 1.05-CVS-$Name:  $.
@@ -1014,7 +1014,7 @@ ERR-BUF should be 'STDOUT or 'STDERR."
     (insert "Pcl-cvs Version: "
 	    "@(#)OrigId: pcl-cvs.el,v 1.93 1993/05/31 22:44:00 ceder Exp\n")
     (insert "CVS Version: "
-	    "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.5 1996/09/25 05:39:07 jimb Exp $\n\n")
+	    "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.5.2.1 1996/10/05 19:30:11 woods Exp $\n\n")
     (insert (format "--- Contents of stdout buffer (%d chars) ---\n"
 		    (length stdout)))
     (insert stdout)
@@ -2928,9 +2928,9 @@ Args:  POS."
 			  cvs-emerge-tmp-head-file			; file-B
 			  (cvs-fileinfo->full-path fileinfo)		; file-out
 			  nil						; start-hooks
-			  '(lambda ()					; quit-hooks
-			     (delete-file cvs-emerge-tmp-head-file)
-			     (makunbound 'cvs-emerge-tmp-head-file))))
+			  (cons '(lambda ()				; quit-hooks
+				   (delete-file cvs-emerge-tmp-head-file)
+				   (makunbound 'cvs-emerge-tmp-head-file)) nil)))
 		    (error "Emerge session failed"))))
 
 	   ;; re-do the same merge rcsmerge supposedly just did....
@@ -2941,27 +2941,27 @@ Args:  POS."
 		  (cvs-retrieve-revision-to-tmpfile fileinfo
 						    (cvs-fileinfo->head-revision
 						     fileinfo)))
-	    (let ((cvs-emerge-tmp-backup-working-file
-		   (cvs-fileinfo->backup-file fileinfo))
-		  (cvs-emerge-tmp-ancestor-file
-		   (cvs-retrieve-revision-to-tmpfile fileinfo
-						     (cvs-fileinfo->base-revision
-						      fileinfo))))
-	      (unwind-protect
-		  (if (not (emerge-files-with-ancestor
-			    t						; arg
-			    cvs-emerge-tmp-backup-working-file		; file-A
-			    ;; this is an un-avoidable compiler reference to a free variable
-			    cvs-emerge-tmp-head-file			; file-B
-			    cvs-emerge-tmp-ancestor-file		; file-ancestor
-			    (cvs-fileinfo->full-path fileinfo)		; file-out
-			    nil						; start-hooks
-			    '(lambda ()					; quit-hooks
-			       (delete-file cvs-emerge-tmp-backup-file)
-			       (delete-file cvs-emerge-tmp-ancestor-file)
-			       (delete-file cvs-emerge-tmp-head-file)
-			       (makunbound 'cvs-emerge-tmp-head-file))))
-		      (error "Emerge session failed")))))
+ 	    (setq cvs-emerge-tmp-backup-working-file
+		  (cvs-fileinfo->backup-file fileinfo))
+	    (setq cvs-emerge-tmp-ancestor-file
+		  (cvs-retrieve-revision-to-tmpfile fileinfo
+						    (cvs-fileinfo->base-revision
+						     fileinfo)))
+	    (unwind-protect
+		(if (not (emerge-files-with-ancestor
+			  t						; arg
+			  cvs-emerge-tmp-backup-working-file		; file-A
+			  ;; this is an un-avoidable compiler reference to a free variable
+			  cvs-emerge-tmp-head-file			; file-B
+			  cvs-emerge-tmp-ancestor-file		; file-ancestor
+			  (cvs-fileinfo->full-path fileinfo)		; file-out
+			  nil						; start-hooks
+			  (cons '(lambda ()				; quit-hooks
+				   (delete-file cvs-emerge-tmp-backup-working-file)
+				   (delete-file cvs-emerge-tmp-ancestor-file)
+				   (delete-file cvs-emerge-tmp-head-file)
+				   (makunbound 'cvs-emerge-tmp-head-file)) nil)))
+		    (error "Emerge session failed"))))
 	   (t
 	    (error "Can only e-merge \"Modified\", \"Merged\" or \"Conflict\" files"))))
       (error "There is no file to e-merge."))))
