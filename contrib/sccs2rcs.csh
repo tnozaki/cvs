@@ -1,4 +1,4 @@
-#! @csh_path@ -f
+#! xCSH_PATHx -f
 #
 # Sccs2rcs is a script to convert an existing SCCS
 # history into an RCS history without losing any of
@@ -43,7 +43,7 @@
 #
 # Various hacks made by Brian Berliner before inclusion in CVS contrib area.
 #
-# $Id: sccs2rcs,v 1.2 1995/07/10 02:02:12 kfogel Exp $
+# $Id: sccs2rcs.csh,v 1.1 1995/07/10 02:26:48 kfogel Exp $
 
 
 #we'll assume the user set up the path correctly
