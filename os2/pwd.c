@@ -15,7 +15,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/os2/pwd.c,v 1.1 1995/10/27 18:22:18 kfogel Exp $
+    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/os2/pwd.c,v 1.2 1995/11/13 12:24:17 kfogel Exp $
 */
 
 /* This 'implementation' is conjectured from the use of this functions in
@@ -29,7 +29,6 @@
 #include <string.h>
 #include <pwd.h>
 
-char* win32getlogin();
 static char *lookup_env (char **);
 
 /* where people might scribble their name into the environment ... */
@@ -48,7 +47,7 @@ static char *group_strings[] =
 static char *anonymous = "anonymous";	/* if all else fails ... */
 
 static char *home_dir = ".";	/* we feel (no|every)where at home */
-static char *login_shell = "not command.com!";
+static char *login_shell = "not cmd.exe!";
 
 static char *login = (char *) 0;/* cache the names here	*/
 static char *group = (char *) 0;
@@ -94,9 +93,6 @@ getgrnam (char *name)
 char *
 getlogin ()
 {
-  if (!login)
-     login = win32getlogin();
-
   if (!login)			/* have we been called before? */
     login = lookup_env (login_strings);
 
