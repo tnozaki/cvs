@@ -1,6 +1,7 @@
-#!/usr/bin/perl --  # -*-Perl-*-
+#! xPERL_PATHx
+# -*-Perl-*-
 #
-# $Id: cvs_acls.pl,v 1.1 1994/12/03 06:09:17 jimb Exp $
+# $Id: cvs_acls.pl,v 1.2 1995/07/10 02:01:33 kfogel Exp $
 #
 # Access control lists for CVS.  dgg@ksr.com (David G. Grubbs)
 #
