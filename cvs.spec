@@ -1,6 +1,6 @@
 Summary: A version control system.
 Name: cvs
-Version: @VERSION@
+Version: 1.11.0.1
 Release: 1
 Copyright: GPL
 Group: Development/Tools
@@ -55,6 +55,9 @@ install the base cvs package to get the standard CVS distribution.
 
 Install the Kerberos version of the cvs package if you need to use a version
 control system with Kerberos authentication and encryption.
+
+%define _kerberosdir %{prefix}/kerberos
+%define _kerberosbindir %{_kerberosdir}/bin
 %endif
 
 %prep
@@ -80,27 +83,24 @@ make -C doc info
 %install
 rm -rf $RPM_BUILD_ROOT
 
-%makeinstall install-info
+%makeinstall
 # The Kerberized binary
 %if %gssapi
-./install-sh src/cvs.krb5 $RPM_BUILD_ROOT%{prefix}/kerberos/bin/cvs
+./install-sh src/cvs.krb5 $RPM_BUILD_ROOT%{_kerberosbindir}/cvs
 %endif
 
 gzip -9nf $RPM_BUILD_ROOT%{_infodir}/cvs*
 strip $RPM_BUILD_ROOT%{_bindir}/cvs
 %if %gssapi
-strip $RPM_BUILD_ROOT%{prefix}/kerberos/bin/cvs
+strip $RPM_BUILD_ROOT%{_kerberosbindir}/cvs
 %endif
 
 %clean
 rm -rf $RPM_BUILD_ROOT
 
-%post
-/sbin/install-info %{_infodir}/cvs.info.gz %{_infodir}/dir
-/sbin/install-info %{_infodir}/cvsclient.info.gz %{_infodir}/dir 
-
 %preun
 if [ $1 = 0 ]; then
+    # uninstall the info reference in the dir file
     /sbin/install-info --delete %{_infodir}/cvs.info.gz %{_infodir}/dir
     /sbin/install-info --delete %{_infodir}/cvsclient.info.gz %{_infodir}/dir
 fi
@@ -108,16 +108,14 @@ fi
 %files
 %defattr(-,root,root)
 %doc BUGS FAQ MINOR-BUGS NEWS PROJECTS TODO README
-%doc doc/*.ps
+%doc doc/RCSFILES doc/*.ps
 %{_bindir}
-%{_mandir}
-%{_infodir}
-%{_libdir}
+%{_datadir}
 
 %if %gssapi
 %files krb5
 %defattr(-,root,root)
-%{prefix}/kerberos/bin/cvs
+%{_kerberosdir}
 %endif
 
 %changelog
