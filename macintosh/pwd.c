@@ -15,7 +15,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 
-    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/macintosh/Attic/pwd.c,v 1.3 1996/07/26 20:08:28 kingdon Exp $
+    $Header: /home/tnozaki/savannah/cvs/sources/ccvs/macintosh/Attic/pwd.c,v 1.4 1996/08/12 02:35:47 kingdon Exp $
 */
 
 /* This 'implementation' is conjectured from the use of this functions in
@@ -25,6 +25,7 @@
    
 /* Stripped out stuff - MDLadwig <mike@twinpeaks.prc.com> --- Nov 1995 */
 
+#include "mac_config.h"
 #include <pwd.h>
 #include <stdio.h>
 #include <stdlib.h>
