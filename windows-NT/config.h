@@ -254,7 +254,7 @@ extern int readlink (char *path, char *buf, int buf_size);
 extern pid_t getpid (void);
 
 /* We definitely have prototypes.  */
-#define PROTOTYPES 1
+#define USE_PROTOTYPES 1
 
 /* This is just a call to the Win32 Sleep function.  */
 unsigned int sleep (unsigned int);
@@ -335,10 +335,6 @@ extern char *sock_strerror (int errnum);
    and define the old re_comp routines that we use.  */
 #define REGEX_MALLOC 1
 #define _REGEX_RE_COMP 1
-
-/* The default remote shell to use, if one does not specify the CVS_RSH
-   environment variable. */
-#define RSH_DFLT "rsh"
 
 /* ssize_t not available under Windows */
 typedef int ssize_t;
@@ -451,4 +447,4 @@ typedef int ssize_t;
  * platforms, like some of the Makefiles are.  That way, there is only one
  * place the version string needs to be updated by hand for a new release.
  */
-#define PACKAGE_STRING "Concurrent Versions System (CVS) 1.12.0.1"
+#define PACKAGE_STRING "Concurrent Versions System (CVS) 1.12.1.1"
