@@ -1,6 +1,7 @@
-#!/usr/bin/perl --  # -*-Perl-*-
+#! xPERL_PATHx
+# -*-Perl-*-
 #
-# $Id: cln_hist.pl,v 1.1 1994/12/03 06:09:17 jimb Exp $
+# $Id: cln_hist.pl,v 1.1.1.2 1995/07/27 20:29:07 jimb Exp $
 # Contributed by David G. Grubbs <dgg@ksr.com>
 #
 # Clean up the history file.  10 Record types: MAR OFT WUCG
