@@ -91,6 +91,18 @@ else
 \)*'
 fi
 
+# Cause NextStep 3.3 users to lose in a more graceful fashion.
+if expr 'abc
+def' : 'abc
+def' >/dev/null; then
+  : good, it works
+else
+  echo 'Running these tests requires an "expr" program that can handle'
+  echo 'multi-line patterns.  Make sure that such an expr (GNU, or many but'
+  echo 'not all vendor-supplied versions) is in your path.'
+  exit 1
+fi
+
 pass ()
 {
   echo "PASS: $1" >>${LOGFILE}
@@ -1211,7 +1223,7 @@ done'
 		mkdir RCS
 		echo ignore.me >RCS/ignore.me
 
-		echo 'import should not expand $Id: sanity.sh,v 1.34 1996/01/04 22:47:37 kingdon Exp $' >>imported-file2
+		echo 'import should not expand $Id: sanity.sh,v 1.35 1996/01/08 16:31:25 kingdon Exp $' >>imported-file2
 		cp imported-file2 ../imported-file2-orig.tmp
 
 		if ${CVS} import -m first-import first-dir vendor-branch junk-1_0  ; then
