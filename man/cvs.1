@@ -2,7 +2,7 @@
 .ds Rv \\$3
 .ds Dt \\$4
 ..
-.Id $Id: cvs.1,v 1.10 1996/05/14 14:32:29 kingdon Exp $
+.Id $Id: cvs.1,v 1.11 1996/07/24 23:09:25 ian Exp $
 .TH CVS 1 "\*(Dt"
 .\" Full space in nroff; half space in troff
 .de SP
@@ -239,6 +239,11 @@ Makes new working files read-write (default).
 Overrides the setting of the
 .SM CVSREAD
 environment variable.
+.TP
+.B \-x
+Encrypt all communication between the client and the server.  As of
+this writing, this is only implemented when using a Kerberos
+connection.
 .TP
 \fB\-z\fP \fIcompression\-level\fP
 When transferring files across the network use
