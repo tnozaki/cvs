@@ -1,6 +1,6 @@
 #! /bin/sh
 #
-# $Id: rcs-to-cvs.sh,v 1.1 1995/07/10 02:26:39 kfogel Exp $
+# $Id: rcs-to-cvs.sh,v 1.2 1995/07/15 03:40:34 jimb Exp $
 # Based on the CVS 1.0 checkin csh script.
 # Contributed by Per Cederqvist <ceder@signum.se>.
 # Rewritten in sh by David MacKenzie <djm@cygnus.com>.
@@ -83,7 +83,8 @@ if [ $got_one -eq 0 ]; then
     got_one=1
 fi
 
-umask 22
+# Ya gotta share.
+umask 0
 
 update_dir=${CVSROOT}/${repository}
 [ ! -d ${update_dir} ] && mkdir $update_dir
@@ -99,7 +100,7 @@ fi
 for name in * .[a-zA-Z0-9]*
 do
     case "$name" in
-    RCS | \* | .\[a-zA-Z0-9\]\* ) continue ;;
+    RCS | *~ | \* | .\[a-zA-Z0-9\]\* ) continue ;;
     esac
     echo $name
     if [ $vbose -ne 0 ]; then 
