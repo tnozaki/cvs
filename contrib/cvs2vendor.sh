@@ -28,7 +28,6 @@
 # 
 # The copyright is in the Public Domain.
 #
-#ident	"@(#)cvs/contrib:$Name:  $:$Id: cvs2vendor.sh,v 1.1 1997/02/12 06:43:43 woods Exp $"
 
 if [ $# -ne 2 ]; then
 	echo USAGE: $0 srcdir dstdir
