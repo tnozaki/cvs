@@ -368,6 +368,9 @@ done'
 /tmp/cvs-sanity/cvsroot/first-dir/sdir/ssdir/ssfile,v  <--  ssfile
 new revision: 1.2; previous revision: 1.1
 done'
+	  dotest_fail basica-nonexist "${testcvs} -q ci nonexist" \
+'cvs [a-z]*: nothing known about `nonexist'\''
+cvs \[[a-z]* aborted\]: correct above errors first!'
 	  dotest basica-8 "${testcvs} -q update" ''
 	  cd ..
 
@@ -1208,7 +1211,7 @@ done'
 		mkdir RCS
 		echo ignore.me >RCS/ignore.me
 
-		echo 'import should not expand $Id: sanity.sh,v 1.33 1996/01/04 21:08:14 kingdon Exp $' >>imported-file2
+		echo 'import should not expand $Id: sanity.sh,v 1.34 1996/01/04 22:47:37 kingdon Exp $' >>imported-file2
 		cp imported-file2 ../imported-file2-orig.tmp
 
 		if ${CVS} import -m first-import first-dir vendor-branch junk-1_0  ; then
