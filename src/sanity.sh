@@ -330,31 +330,6 @@ if test "x$remote" = xyes; then
 	CVS_SERVER=${testcvs}; export CVS_SERVER
 fi
 
-mkdir tmp ; cd tmp
-if ${CVS} co CVSROOT ; then
-	if [ -r CVSROOT/CVS/Entries ] ; then
-		echo "PASS: test 5" >>${LOGFILE}
-	else
-		echo "FAIL: test 5" | tee -a ${LOGFILE}
-		exit 1
-	fi
-else
-	echo "FAIL: test 5" | tee -a ${LOGFILE}; exit 1
-fi
-
-if echo "yes" | ${CVS} release -d CVSROOT ; then
-	echo "PASS: test 5.5" >>${LOGFILE}
-else
-	echo "FAIL: test 5.5" | tee -a ${LOGFILE}
-	exit 1
-fi
-# this had better etmpy now...
-cd ..; rmdir tmp
-if [ -d tmp ] ; then
-	echo "FAIL: test 5.75" | tee -a ${LOGFILE}
-	exit 1
-fi
-
 # start keeping history
 touch ${CVSROOT_DIRNAME}/CVSROOT/history
 
@@ -1235,7 +1210,7 @@ done'
 		mkdir RCS
 		echo ignore.me >RCS/ignore.me
 
-		echo 'import should not expand $Id: sanity.sh,v 1.31 1996/01/03 20:02:05 kingdon Exp $' >>imported-file2
+		echo 'import should not expand $Id: sanity.sh,v 1.32 1996/01/04 00:05:25 kingdon Exp $' >>imported-file2
 		cp imported-file2 ../imported-file2-orig.tmp
 
 		if ${CVS} import -m first-import first-dir vendor-branch junk-1_0  ; then
