@@ -1,7 +1,7 @@
 ;;;
 ;;;#ident "@(#)OrigId: pcl-cvs.el,v 1.93 1993/05/31 22:44:00 ceder Exp "
 ;;;
-;;;#ident "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.22 1996/01/21 17:54:03 woods Exp $"
+;;;#ident "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.23 1996/01/23 18:05:22 woods Exp $"
 ;;;
 ;;; pcl-cvs.el -- A Front-end to CVS 1.3 or later.
 ;;; Release 1.05-CVS-$Name:  $.
@@ -28,9 +28,6 @@
 
 ;;; Mail questions and bug reports regarding this version (as included in
 ;;; CVS-1.7 or newer) to the pcl-cvs support team at <pcl-cvs@cyclic.com>.
-
-;;; Send bug reports and improvements to ceder@lysator.liu.se or
-;;; ceder@signum.se.  Talk some about Signum Support here.  +++FIXME
 
 ;;; Don't try to use this with CVS 1.2 or earlier.  It won't work.  Get CVS 1.7
 ;;; or newer.  Use the version of RCS best suited for the version of CVS you're
@@ -152,11 +149,10 @@ a modern version of CVS that stores the current repository in CVS/Root.")
 Copyright (C) 1992, 1993 Per Cederqvist
 Pcl-cvs comes with absolutely no warranty; for details consult the manual.
 This is free software, and you are welcome to redistribute it under certain
-conditions; again, consult the TeXinfo manual for details.
-Local modifications to PCL-CVS 1.05 made by Greg A. Woods.")
+conditions; again, consult the TeXinfo manual for details.")
   "*Startup message for CVS.")
 
-(defconst pcl-cvs-bugs-address "pcl-cvs@cyclic.com"
+(defconst pcl-cvs-bugs-address "pcl-cvs-auto-bugs@cyclic.com"
   "The destination address used for the default bug report form.")
 
 (defvar cvs-stdout-file nil
@@ -1017,7 +1013,7 @@ ERR-BUF should be 'STDOUT or 'STDERR."
     (insert "Pcl-cvs Version: "
 	    "@(#)OrigId: pcl-cvs.el,v 1.93 1993/05/31 22:44:00 ceder Exp\n")
     (insert "CVS Version: "
-	    "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.22 1996/01/21 17:54:03 woods Exp $\n\n")
+	    "@(#)cvs/contrib/pcl-cvs:$Name:  $:$Id: pcl-cvs.el,v 1.23 1996/01/23 18:05:22 woods Exp $\n\n")
     (insert (format "--- Contents of stdout buffer (%d chars) ---\n"
 		    (length stdout)))
     (insert stdout)
