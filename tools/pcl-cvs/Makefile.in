@@ -4,7 +4,7 @@
 #
 #ident	"@(#)original: dist-makefile,v 1.19 1993/05/31 22:43:45 ceder Exp "
 #
-#ident	"@(#)elisp/pcl-cvs:$Name:  $:$Id: Makefile.in,v 1.5 1997/02/17 17:39:56 woods Exp $"
+#ident	"@(#)elisp/pcl-cvs:$Name:  $:$Id: Makefile.in,v 1.6 1997/02/17 20:44:30 kingdon Exp $"
 #
 # Makefile for pcl-cvs release 1.05-CVS-$Name:  $.
 # Copyright (C) 1992, 1993  Per Cederqvist
@@ -226,10 +226,8 @@ dist-dir: ${OBJDIR_DISTFILES} ${DISTFILES} pcl-cvs.info
 .PHONY: dist-dir
 
 subdir = tools/pcl-cvs
-.PRECIOUS: Makefile
 Makefile: ../../config.status Makefile.in
 	cd ../.. && CONFIG_FILES=$(subdir)/$@ CONFIG_HEADERS= ./config.status
-	@echo 'run "make" again...' && exit 1
 
 # CYGNUS LOCAL: don't depend on auto-re-config
 #../config.status: ../configure
