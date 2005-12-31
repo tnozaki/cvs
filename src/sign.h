@@ -39,6 +39,7 @@ void add_sign_arg (const char *arg);
 
 /* Get values.  */
 bool get_sign_commits (bool server_active, bool server_support);
+const char *get_sign_textmode (void);
 char *gen_signature (const char *srepos, const char *filename, bool bin,
 		     size_t *len);
 char *get_signature (bool server_active, const char *srepos,
