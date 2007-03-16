@@ -221,7 +221,7 @@ differs substantially in goals and methods from the original and there
 are probably a significant number of people out there that still require 
 the original version's functionality.
 
-The 'cvsacl' file flags of 'allow' and 'deny' were intentionally 
+The 'cvsacl' file flags of 'avail' and 'unavail' were intentionally 
 changed to 'allow' and 'deny' because there are enough differences 
 between the original script's behavior and this one's that we wanted to
 make sure that users will rethink their 'cvsacl' file formats before
@@ -235,7 +235,7 @@ It was developed and tested under Red Hat Linux 9.0 using PERL 5.8.0.
 Additionally, it was built and tested under Red Hat Linux 7.3 using 
 PERL 5.6.1.
 
-$Id: cvs_acls.pl,v 1.5 2005/10/06 20:25:12 dprice Exp $
+$Id: cvs_acls.pl,v 1.6 2007/03/16 04:10:22 mdb Exp $
 
 This version is based on the 1.11.13 version of cvs_acls
 peter.connolly@cnet.com (Peter Connolly) 
